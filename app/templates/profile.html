@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Твоя анкета на LoveConnect - заполни информацию о себе">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <title>LoveConnect | Моя анкета</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .avatar-upload { text-align: center; margin-bottom: 2rem; }
+        .avatar-preview {
+            width: 150px; height: 150px; border-radius: 50%;
+            object-fit: cover; margin-bottom: 1rem;
+        }
+        .profile-card {
+            background: white; border-radius: 25px; padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 600px; margin: 0 auto;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd;
+            border-radius: 12px; font-family: inherit;
+        }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .flash {
+            background: #e0ffe0; color: #27ae60; padding: 10px 15px;
+            border-radius: 12px; margin-bottom: 1rem; text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">Love<span>Connect</span></div>
+            <nav class="nav">
+                <a href="{{ url_for('main.index') }}" class="nav-link">Главная</a>
+                <a href="{{ url_for('main.profile') }}" class="nav-link active">Моя анкета</a>
+                <a href="{{ url_for('main.search') }}" class="nav-link">Поиск</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('messenger.inbox') }}" class="nav-link">Сообщения</a>
+                    <a href="{{ url_for('auth.logout') }}" class="nav-link">Выход</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="nav-link">Вход</a>
+                    <a href="{{ url_for('auth.register') }}" class="nav-link">Регистрация</a>
+                {% endif %}
+                <a href="{{ url_for('main.gallery') }}" class="nav-link">Галерея</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-section">
+            <div class="container">
+                <h2 class="section-title">Моя анкета</h2>
+                <div class="profile-card">
+                    {% with messages = get_flashed_messages() %}
+                        {% for m in messages %}
+                            <div class="flash">{{ m }}</div>
+                        {% endfor %}
+                    {% endwith %}
+                    <div class="avatar-upload">
+                        <img src="{{ url_for('static', filename=current_user.avatar or 'images/avatar1.jpg') }}" alt="Аватар" class="avatar-preview">
+                    </div>
+                    <form method="post" action="{{ url_for('main.profile') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="form-group">
+                            <label>Имя</label>
+                            <input type="text" value="{{ current_user.username }}" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Возраст</label>
+                            <input name="age" type="number" value="{{ current_user.age or '' }}" placeholder="25">
+                        </div>
+                        <div class="form-group">
+                            <label>Город</label>
+                            <input name="city" type="text" value="{{ current_user.city or '' }}" placeholder="Москва">
+                        </div>
+                        <div class="form-group">
+                            <label>О себе</label>
+                            <textarea name="about" placeholder="Расскажи о своих интересах...">{{ current_user.about or '' }}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Сохранить анкету</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 LoveConnect. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

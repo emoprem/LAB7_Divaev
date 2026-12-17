@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель | LoveConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container" style="margin-top:40px;">
+    <h2 class="section-title">Админ-панель</h2>
+    <p>Пользователей: {{ stats.users }} | Сообщений: {{ stats.messages }} | Анкет: {{ stats.profiles }}</p>
+
+    <form method="post" action="{{ url_for('admin.report') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for tname, cfg in tables.items() %}
+        <fieldset style="margin-bottom:1rem;background:#fff;padding:1rem;border-radius:15px;">
+            <legend><label><input type="checkbox" name="tables" value="{{ tname }}"> {{ tname }}</label></legend>
+            {% for f in cfg.fields %}
+              <label style="margin-right:10px;">
+                <input type="checkbox" name="fields_{{ tname }}" value="{{ f }}"> {{ f }}
+              </label>
+            {% endfor %}
+        </fieldset>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Скачать отчёт XLSX</button>
+    </form>
+</div>
+</body>
+</html>

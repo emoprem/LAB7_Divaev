@@ -1,0 +1,26 @@
+name: loveconnect
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: loveuser
+      POSTGRES_PASSWORD: lovepass
+      POSTGRES_DB: lovedb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://loveuser:lovepass@db:5432/lovedb
+      SECRET_KEY: super-secret-key-change-me
+    ports:
+      - "5000:5000"
+
+volumes:
+  pgdata:

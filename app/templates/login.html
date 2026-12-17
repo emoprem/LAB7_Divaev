@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Вход на LoveConnect">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <title>LoveConnect | Вход</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .auth-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 450px;
+            margin: 3rem auto;
+        }
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        .flash {
+            background: #ffe0e0;
+            color: #c0392b;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .auth-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: #555;
+        }
+        .auth-link a { color: #ff6b6b; font-weight: 600; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">Love<span>Connect</span></div>
+            <nav class="nav">
+                <a href="{{ url_for('main.index') }}" class="nav-link">Главная</a>
+                <a href="{{ url_for('main.search') }}" class="nav-link">Поиск</a>
+                <a href="{{ url_for('main.gallery') }}" class="nav-link">Галерея</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="auth-card">
+                <h2>Вход</h2>
+                {% with messages = get_flashed_messages() %}
+                    {% for m in messages %}
+                        <div class="flash">{{ m }}</div>
+                    {% endfor %}
+                {% endwith %}
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="form-group">
+                        <label>Логин</label>
+                        <input name="username" placeholder="Ваш логин" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input name="password" type="password" placeholder="Ваш пароль" required>
+                    </div>
+                    <button class="btn btn-primary" type="submit" style="width:100%;">Войти</button>
+                </form>
+                <p class="auth-link">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Регистрация</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 LoveConnect. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

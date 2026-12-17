@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Твои сообщения и диалоги на сайте знакомств">
+    <meta name="keywords" content="чат, сообщения, диалог, переписка">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+    <title>LoveConnect | Сообщения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+        .chat-item:hover {
+            background: rgba(0,0,0,0.05);
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">Love<span>Connect</span></div>
+            <nav class="nav">
+                <a href="{{ url_for('main.index') }}" class="nav-link">Главная</a>
+                <a href="{{ url_for('main.search') }}" class="nav-link">Поиск</a>
+                <a href="{{ url_for('main.gallery') }}" class="nav-link">Галерея</a>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('messenger.inbox') }}" class="nav-link active">Сообщения</a>
+                    <a href="{{ url_for('auth.logout') }}" class="nav-link">Выход</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="nav-link">Вход</a>
+                    <a href="{{ url_for('auth.register') }}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <h2 class="section-title">Мои диалоги</h2>
+                <div class="chat-list">
+                    {% for p in partners %}
+                    <a href="{{ url_for('messenger.dialog', user_id=p.user.id) }}" style="text-decoration:none;color:inherit;">
+                        <div class="chat-item" style="background: rgba(255,107,107,0.1); border-radius: 20px;">
+                            <img src="{{ url_for('static', filename=p.user.avatar or 'images/avatar2.jpg') }}" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;" alt="{{ p.user.username }}">
+                            <div>
+                                <h3>{{ p.user.username }}</h3>
+                                <p>{{ p.last.text[:50] }}</p>
+                            </div>
+                        </div>
+                    </a>
+                    {% else %}
+                        <p style="text-align:center;color:#777;">
+                            Диалогов пока нет. Найдите кого-то в
+                            <a href="{{ url_for('main.search') }}">поиске</a>
+                            и напишите первым!
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 LoveConnect. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
