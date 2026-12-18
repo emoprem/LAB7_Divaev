@@ -21,9 +21,9 @@ def search():
     query = User.query.filter(User.role == "user")
     if city:
         query = query.filter(User.city.ilike(f"%{city}%"))
-    if age_min:
+    if age_min is not None:
         query = query.filter(User.age >= age_min)
-    if age_max:
+    if age_max is not None:
         query = query.filter(User.age <= age_max)
 
     users = query.order_by(User.created_at.desc()).all()
